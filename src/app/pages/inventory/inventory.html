@@ -1,0 +1,65 @@
+<div class="row">
+  <h2>Inventory Management</h2>
+</div>
+
+<form (ngSubmit)="onSubmit()">
+  <div class="row mx-5">
+    <div class="col">
+      <label for="productId">Product Id</label>
+      <input type="number" class="form-control" [(ngModel)]="inventoryData.productId" name="productId" [readonly]="isEditMode">
+    </div>
+    <div class="col">
+      <label for="productName">Product Name</label>
+      <input type="text" class="form-control" [(ngModel)]="inventoryData.productName" name="productName" required>
+    </div>
+    <div class="col">
+      <label for="stockAvailable">Stock Available</label>
+      <input type="number" class="form-control" [(ngModel)]="inventoryData.stockAvailable" name="stockAvailable" required>
+    </div>
+    <div class="col">
+      <label for="reorderStock">Reorder Stock</label>
+      <input type="number" class="form-control" [(ngModel)]="inventoryData.reorderStock" name="reorderStock" required>
+    </div>
+  </div>
+
+<div class="row mx-5 mt-3">
+  <div class="col-lg-3">
+    <!-- Add button -->
+    <button type="submit" class="btn btn-success" *ngIf="!isEditMode">Add Inventory</button>
+
+    <!-- Update button -->
+    <button type="submit" class="btn btn-primary" *ngIf="isEditMode">Update Inventory</button>
+
+    <!-- Cancel button -->
+    <button type="button" class="btn btn-secondary ms-2" (click)="resetForm()" *ngIf="isEditMode">Cancel</button>
+  </div>
+</div>
+</form>
+
+<div class="mt-5">
+  <h3>Inventory Details</h3>
+</div>
+
+<table class="table table-hover mx-3">
+  <thead>
+    <tr>
+      <th>Product Id</th>
+      <th>Product Name</th>
+      <th>Stock Available</th>
+      <th>Reorder Stock</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let inventory of inventoryDto; trackBy: trackById">
+      <td>{{inventory.productId}}</td>
+      <td>{{inventory.productName}}</td>
+      <td>{{inventory.stockAvailable}}</td>
+      <td>{{inventory.reorderStock}}</td>
+      <td>
+        <button class="btn btn-primary btn-sm" (click)="editInventory(inventory)">Edit</button>
+        <button class="btn btn-danger btn-sm" (click)="deleteInventory(inventory.productId)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

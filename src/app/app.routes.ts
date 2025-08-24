@@ -1,3 +1,17 @@
 import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+import { Inventory } from './pages/inventory/inventory';
+import { Customer } from './pages/customer/customer';
+import { Bill } from './pages/bill/bill';
 
-export const routes: Routes = [];
+
+//Sinmple Routing to go on modules8 features 
+export const routes: Routes = [
+    { path: '', redirectTo: 'home', pathMatch: 'full' },//by default for home
+    { path: 'home', component: Home },
+    { path: 'inventory', component: Inventory },
+    { path: 'customer', component: Customer },
+    { path: 'bill', component: Bill },
+    { path: '', redirectTo: 'inventory', pathMatch: 'full' }
+
+];
